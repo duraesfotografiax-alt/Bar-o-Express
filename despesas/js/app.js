@@ -459,7 +459,7 @@ function formConta(c, padrao = {}) {
       ${grupos().map((g) => `<label style="--cor:${g.cor}"><input type="radio" name="grupo" value="${esc(g.nome)}" ${c.grupo === g.nome ? "checked" : ""}><span>${esc(g.nome)}</span></label>`).join("")}
     </div>
     <div class="dupla largura-2-1">
-      ${campo("Descrição", `<input name="descricao" required value="${esc(c.descricao)}" placeholder="Ex.: Aluguel, Serasa Renner, Canva" ${novo ? "autofocus" : ""}>`)}
+      ${campo("Descrição", `<input name="descricao" required value="${esc(c.descricao)}" placeholder="Ex.: Aluguel, Cartão da loja, Canva" ${novo ? "autofocus" : ""}>`)}
       ${campo("Valor", `<div class="dinheiro"><i>R$</i><input name="valor" inputmode="decimal" placeholder="0,00" value="${valorCampo(c.valor)}"></div>`)}
     </div>
     <span class="rotulo">Como ela se repete</span>
