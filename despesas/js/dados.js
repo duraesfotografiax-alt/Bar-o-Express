@@ -6,8 +6,8 @@ import { MS_CLIENT_ID, ABA_EXCEL, TABELA_EXCEL } from "./config.js";
 import { lerMes, lerMeses, lerValor, lerTipo, mesBR, TIPOS } from "./modelo.js";
 import { CONTAS_PLANILHA } from "./exemplo.js";
 
-export const COLUNAS = ["ID", "Grupo", "Descrição", "Valor", "Dia", "Tipo", "Início", "Fim", "Parcelas", "Pago em", "Observação"];
-const FORMATOS = ["@", "@", "@", "#,##0.00", "0", "@", "@", "@", "0", "@", "@"];
+export const COLUNAS = ["ID", "Grupo", "Descrição", "Valor", "Dia", "Tipo", "Início", "Fim", "Parcelas", "Pago em", "Observação", "Cartão", "Fechamento"];
+const FORMATOS = ["@", "@", "@", "#,##0.00", "0", "@", "@", "@", "0", "@", "@", "@", "0"];
 const novoId = () => "c" + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 8);
 const semAcento = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 
@@ -38,15 +38,18 @@ export function contaDaLinha(valores, mapa) {
     parcelas: parseInt(v("Parcelas"), 10) || null,
     pagos: lerMeses(v("Pago em")),
     obs: String(v("Observação") ?? "").trim(),
+    cartao: tipo === "compra" ? String(v("Cartão") ?? "").trim() : "",
+    fechamento: tipo === "cartao" ? Math.min(31, Math.max(0, parseInt(v("Fechamento"), 10) || 0)) || null : null,
   };
 }
 export const linhaDaConta = (c) => [
   c.id, c.grupo, c.descricao, c.valor / 100, c.dia || "", TIPOS[c.tipo].curto,
-  mesBR(c.inicio), mesBR(c.fim), c.tipo === "parcelada" ? c.parcelas || "" : "",
+  mesBR(c.inicio), mesBR(c.fim), c.tipo === "parcelada" || c.tipo === "compra" ? c.parcelas || "" : "",
   [...new Set(c.pagos)].sort().map(mesBR).join(", "), c.obs || "",
+  c.tipo === "compra" ? c.cartao || "" : "", c.tipo === "cartao" ? c.fechamento || "" : "",
 ];
-const linhaDoExemplo = ([grupo, descricao, valor, dia, tipo, inicio, fim, parcelas, pagos, obs]) =>
-  linhaDaConta({ id: novoId(), grupo, descricao, valor: Math.round(valor * 100), dia, tipo, inicio, fim, parcelas, pagos: pagos ? [pagos] : [], obs });
+const linhaDoExemplo = ([grupo, descricao, valor, dia, tipo, inicio, fim, parcelas, pagos, obs, cartao = "", fechamento = null]) =>
+  linhaDaConta({ id: novoId(), grupo, descricao, valor: Math.round(valor * 100), dia, tipo, inicio, fim, parcelas, pagos: pagos ? [pagos] : [], obs, cartao, fechamento });
 export const linhasDoExemplo = () => CONTAS_PLANILHA.map(linhaDoExemplo);
 
 // Lê um CSV (separado por ; ou ,) com as colunas do app e devolve as linhas prontas.
@@ -261,8 +264,16 @@ export function criarExcel() {
 
     // Cria a aba "App Contas" com a tabela "Contas", se ainda não existir. Devolve true se criou.
     async prepararTabela() {
-      try { await graph("GET", `${base()}/tables/${TABELA_EXCEL}?$select=name`); return false; }
+      let existe = false;
+      try { await graph("GET", `${base()}/tables/${TABELA_EXCEL}?$select=name`); existe = true; }
       catch (e) { if (e.status !== 404) throw e; }
+      if (existe) {
+        // Tabela criada por uma versão antiga: acrescenta as colunas que faltam (ex.: Cartão, Fechamento).
+        const cols = await graph("GET", `${base()}/tables/${TABELA_EXCEL}/columns?$select=name`).catch(() => ({ value: [] }));
+        const tem = new Set(cols.value.map((c) => semAcento(c.name)));
+        if (tem.size) for (const nome of COLUNAS) if (!tem.has(semAcento(nome))) await graph("POST", `${base()}/tables/${TABELA_EXCEL}/columns/add`, { values: [[nome]] }).catch(() => {});
+        return false;
+      }
       try { await graph("POST", `${base()}/worksheets/add`, { name: ABA_EXCEL }); }
       catch (e) { if (!String(e.codigo).includes("Exists") && e.status !== 409 && e.status !== 400) throw e; }
       const fim = letra(COLUNAS.length - 1);
@@ -272,7 +283,7 @@ export function criarExcel() {
         graph("PATCH", `${base()}/tables/${t.id}`, { name: TABELA_EXCEL }));
       // Colunas de mês ficam como texto, para o Excel não trocar "11/2026" por data.
       const texto = (n) => Array.from({ length: n }, () => ["@"]);
-      for (const col of ["G", "H", "J"]) await graph("PATCH", `${base()}${aba()}/range(address='${col}2:${col}600')`, { numberFormat: texto(599) }).catch(() => {});
+      for (const col of ["G", "H", "J", "L"]) await graph("PATCH", `${base()}${aba()}/range(address='${col}2:${col}600')`, { numberFormat: texto(599) }).catch(() => {});
       return true;
     },
 

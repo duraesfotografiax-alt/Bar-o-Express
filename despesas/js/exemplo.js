@@ -1,6 +1,7 @@
 // Contas de EXEMPLO (inventadas), usadas no modo demonstração.
 // As contas de verdade entram pelo botão "Importar CSV" ou direto no Excel.
-// Formato: [grupo, descrição, valor, dia, tipo, início, fim, parcelas, meses pagos, observação]
+// Formato: [grupo, descrição, valor, dia, tipo, início, fim, parcelas, meses pagos, observação, cartão, fechamento]
+// Cartão: valor = limite, dia = vencimento. Compra: valor = total da compra, início = fatura da 1ª parcela.
 import { GRUPOS } from "./config.js";
 import { mesAtual, somarMes } from "./modelo.js";
 
@@ -35,4 +36,11 @@ export const CONTAS_PLANILHA = [
   [EMP, "MEI atrasado", 304, "", "divida", "", "", "", "", "4 meses"],
   [EMP, "Impressão de fotos", 0, "", "unica", M, "", "", "", "Falta o valor"],
   [EMP, "Venda de ensaios", 1800, "", "entrada", M, M, "", "", ""],
+  [AB, "Cartão principal", 3000, 14, "cartao", "", "", "", ant(1), "", "", 7],
+  [A, "Cartão reserva", 800, 14, "cartao", "", "", "", "", "", "", 7],
+  [AB, "Televisão", 1800, "", "compra", ant(2), "", 10, "", "", "Cartão principal"],
+  [B, "Passagens", 900, "", "compra", ant(1), "", 3, "", "", "Cartão principal"],
+  [AB, "Mercado", 452.3, "", "compra", M, "", 1, "", "", "Cartão principal"],
+  [A, "Farmácia", 120, "", "compra", M, "", 1, "", "", "Cartão reserva"],
+  [A, "Roupa", 560, "", "compra", M, "", 2, "", "", "Cartão reserva"],
 ];

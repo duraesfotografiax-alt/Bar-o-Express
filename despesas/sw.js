@@ -1,6 +1,6 @@
 // Guarda os arquivos do app no aparelho para abrir rápido e funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = "painel-financeiro-v1";
+const VERSAO = "painel-financeiro-v2";
 const ARQUIVOS = [
   "./", "index.html", "css/app.css", "js/app.js", "js/dados.js", "js/modelo.js", "js/exemplo.js", "js/config.js",
   "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png",

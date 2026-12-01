@@ -299,6 +299,61 @@ label.btn { cursor: pointer; }
 #toast.ver { opacity: 1; transform: translate(-50%, 0); }
 #toast.erro { background: var(--vermelho); color: #fff; }
 
+/* ---------- Cartões de crédito ---------- */
+.alerta-aba { background: var(--vermelho) !important; }
+.cartoes-resumo { grid-template-columns: repeat(3, 1fr); margin: 0 0 14px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; align-items: start; margin-bottom: 8px; }
+.cartao-bloco { background: var(--cartao); border: 1px solid var(--linha); border-radius: 22px; padding: 14px; box-shadow: var(--sombra); animation: surgir 0.4s both; }
+.plastico { position: relative; overflow: hidden; border-radius: 18px; padding: 18px; min-height: 170px; color: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--cor) 55%, #fff) 0%, transparent 45%), linear-gradient(135deg, color-mix(in srgb, var(--cor) 85%, #000) 0%, #1a1f3a 100%);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--cor) 35%, transparent); transition: transform 0.2s; }
+.plastico:hover { transform: translateY(-2px) rotate(-0.4deg); }
+.plastico::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); }
+.plastico-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.plastico-topo b { font-size: 1.25rem; font-weight: 800; }
+.plastico-topo span { font-size: 0.75rem; opacity: 0.85; text-align: right; }
+.chip-cartao { width: 42px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, #f6d98b, #c9a24a); opacity: 0.9; }
+.plastico-rodape { display: flex; gap: 22px; position: relative; z-index: 1; }
+.plastico-rodape small { display: block; font-size: 0.68rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.06em; }
+.plastico-rodape b { font-size: 1rem; }
+.cc-corpo { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.cc-fatura { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--campo); border: 1.5px solid var(--linha); }
+.cc-fatura small { display: block; color: var(--cinza); font-weight: 700; font-size: 0.8rem; }
+.cc-fatura b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.cc-fatura em { font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--laranja); }
+.cc-fatura.paga { background: var(--verde-claro); border-color: transparent; }
+.cc-fatura.paga em { color: var(--verde); }
+.cc-fatura.atrasada { background: var(--vermelho-claro); border-color: transparent; }
+.cc-fatura.atrasada em, .cc-fatura.atrasada b { color: var(--vermelho); }
+.linha-limite { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--cinza); }
+.linha-limite b { color: var(--texto); }
+.barra.grossa { height: 12px; margin: 6px 0; }
+.cc-limite .barra i { background: var(--azul); }
+.cc-limite.perto .barra i { background: var(--laranja); }
+.cc-limite.estourou .barra i { background: var(--vermelho); }
+.cc-limite small { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--cinza); }
+.cc-limite small svg { width: 16px; height: 16px; }
+.cc-limite.perto small { color: var(--laranja); font-weight: 700; }
+.cc-limite.estourou small { color: var(--vermelho); font-weight: 800; }
+.cc-proximas > small, .cc-compras-titulo { font-weight: 700; color: var(--cinza); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.mini-grafico { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 96px; align-items: end; margin-top: 6px; }
+.mini-grafico > div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
+.mini-grafico span { font-size: 0.62rem; color: var(--cinza); white-space: nowrap; }
+.mini-grafico i { width: 100%; max-width: 34px; border-radius: 6px 6px 3px 3px; background: var(--cor); opacity: 0.85; }
+.mini-grafico em { font-style: normal; font-size: 0.68rem; font-weight: 700; color: var(--cinza); }
+.cc-compras .compra { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: var(--campo); width: 100%; }
+.cc-compras .compra:hover { background: var(--linha); }
+.cc-compras .compra span { min-width: 0; }
+.cc-compras .compra span b { display: block; font-size: 0.92rem; }
+.cc-compras .compra small { color: var(--cinza); font-size: 0.76rem; }
+.cc-compras .compra > b { white-space: nowrap; }
+.cartao-bloco .add { margin-top: 0; }
+.vazio-cartao { text-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 22px; padding: 40px 20px; box-shadow: var(--sombra); max-width: 560px; margin: 0 auto; }
+.vazio-cartao > svg { width: 48px; height: 48px; color: var(--azul); }
+.vazio-cartao h3 { justify-content: center; margin: 10px 0 4px; font-size: 1.2rem; }
+.tipo-op.atalho span { border-style: dashed; }
+.tipo-op.atalho { text-align: left; }
+
 /* ---------- Telas menores ---------- */
 @media (max-width: 1100px) {
   .resumo { grid-template-columns: repeat(2, 1fr); }
@@ -322,6 +377,9 @@ label.btn { cursor: pointer; }
   .abas { overflow-x: auto; }
   .abas button { padding: 10px; white-space: nowrap; }
   .quadro { grid-template-columns: 1fr; }
+  .cartoes { grid-template-columns: 1fr; }
+  .cartoes-resumo { grid-template-columns: 1fr 1fr; }
+  .cartoes-resumo .card-num:last-child { grid-column: 1 / -1; }
   .dia { min-height: 64px; padding: 5px; border-radius: 10px; }
   .semana, .dias { gap: 4px; }
   .dia .chips { display: none; }

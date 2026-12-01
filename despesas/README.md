@@ -13,6 +13,12 @@ O **Excel no OneDrive é a base**: o app lê e grava numa aba organizada dentro 
   - **Só um mês**: aparece naquele mês e no outro some.
   - **Dívida em aberto**: Serasa, empréstimo, limite. Ficam numa aba própria com o total devido e o botão "Quitei", e não entram na soma do mês.
   - **Entrada**: salário e o que entra, para o painel mostrar a sobra.
+- **Cartões de crédito** (aba Cartões):
+  - cada cartão com **limite**, **dia do vencimento** e **dia do fechamento**;
+  - **compras** à vista ou parceladas; o app coloca cada parcela na fatura certa pelo dia do fechamento;
+  - **fatura do mês** com botão "Paguei", que entra sozinha na soma do mês, na coluna do dono do cartão e no calendário, no dia do vencimento;
+  - **limite usado e disponível**, contando as parcelas que ainda vão cair. Avisa em laranja a partir de 80% e em vermelho quando passa do limite, inclusive enquanto você digita a compra;
+  - gráfico das **próximas 6 faturas**.
 - **Pago / não pago** em cada mês, com um toque. Atrasadas ficam em vermelho, as que vencem em até 3 dias em laranja.
 - **Calendário** do mês com as contas de cada dia, a soma do dia e as cores de cada coluna.
 - **Setas do mês** para ver meses passados e planejar os próximos.
@@ -24,13 +30,15 @@ O **Excel no OneDrive é a base**: o app lê e grava numa aba organizada dentro 
 
 Ao conectar, o app cria no seu Excel uma aba **"App Contas"** com uma tabela **"Contas"** e estas colunas:
 
-| ID | Grupo | Descrição | Valor | Dia | Tipo | Início | Fim | Parcelas | Pago em | Observação |
-|---|---|---|---|---|---|---|---|---|---|---|
+| ID | Grupo | Descrição | Valor | Dia | Tipo | Início | Fim | Parcelas | Pago em | Observação | Cartão | Fechamento |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 - O que mudar **no app** vai para essa tabela na hora.
 - O que mudar **no Excel**, nessa tabela, aparece no app em até 30 segundos (ou na hora, no botão ↻).
 - Dá para digitar linhas novas direto no Excel: deixe o **ID** em branco que o app preenche.
-- **Tipo**: `Fixa`, `Parcelada`, `Única`, `Dívida` ou `Entrada`. **Início/Fim**: mês no formato `11/2026`. **Pago em**: os meses pagos separados por vírgula (`10/2026, 11/2026`).
+- **Tipo**: `Fixa`, `Parcelada`, `Única`, `Dívida`, `Entrada`, `Cartão` ou `Compra`.
+- **Cartão**: Valor = limite, Dia = vencimento, Fechamento = dia do fechamento, Pago em = meses em que a fatura foi paga.
+- **Compra**: Valor = total da compra, Parcelas, Início = mês da fatura da 1ª parcela e, na coluna **Cartão**, o nome do cartão. **Início/Fim**: mês no formato `11/2026`. **Pago em**: os meses pagos separados por vírgula (`10/2026, 11/2026`).
 - As outras abas da planilha **não são alteradas**. A aba "Despesas MENSAIS" continua lá como está; a partir de agora, a base passa a ser a "App Contas".
 
 ## Configurar (uma vez, uns 15 minutos)
