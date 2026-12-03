@@ -5,7 +5,7 @@
 // LIGAÇÃO COM O EXCEL (OneDrive), pelo login da Microsoft.
 // Enquanto MS_CLIENT_ID estiver vazio, o app funciona só neste aparelho
 // (modo demonstração). Veja o README.md para criar o seu (grátis, ~10 min).
-export const MS_CLIENT_ID = "";
+export const MS_CLIENT_ID = "68f4fb91-3de1-4342-aae2-34b87310fc42";
 
 // Nome da aba e da tabela que o app cria dentro do seu Excel.
 export const ABA_EXCEL = "App Contas";
